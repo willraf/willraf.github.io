@@ -1,0 +1,23 @@
+- date: Jul, 2024
+  text: Graduated from the University of Southampton with a First Class Honours MEng in Computer Science with Artificial Intelligence.
+
+- date: Aug, 2024
+  text: Awarded the Hursley Computing Prize for achieving the highest mark in our final-year group design project, an industry collaboration with [Skein](https://skein.co/) developing a desicion support and data validation system for migaine patient data collecton. 
+
+- date: Sep, 2024
+  text: Started my PhD in Artificial Intelligence for Healthcare at Imperial College London, co-supervised by Prof. Dario Farina and Prof. Allison McGregor.
+
+- date: Dec, 2025
+  text: Attended NeurIPS 2025 in San Diego, USA.
+
+- date: Apr, 2026
+  text: Had our work on "[MotorUNet](https://github.com/willraf/motor-unet): Sim-to-Real Learning for Identifying Motor Unit Action Potentials" accepted at IEEE EMBC 2026 with an <b>Oral Presentation</b>.
+
+- date: Jul, 2026
+  text: Presented our work on "[MotorUNet](https://github.com/willraf/motor-unet): Sim-to-Real Learning for Identifying Motor Unit Action Potentials" at IEEE EMBC 2026.
+
+- date: Sept, 2026
+  text: Co-authored "NeuroRVQ: Multi-Scale Biosignal Tokenization for Generative Foundation Models," accepted at [NeurIPS 2026](https://neurips.cc/).
+
+- date: Oct, 2026
+  text: Had our workshop paper "Do sEMG Foundation Models Improve Cross-Subject Generalisation?" accepted at the [NeurIPS 2026 Brain & Body Foundation Models Workshop](https://brainbodyfm-workshop.github.io/). Code availale at [emg-fm-bench](https://github.com/willraf/emg-fm-bench)
