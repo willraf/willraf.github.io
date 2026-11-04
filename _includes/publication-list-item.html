@@ -1,0 +1,49 @@
+<li style="margin-bottom: 1.5em; line-height: 1.4;">
+  <!-- Line 1: Title linking to the full page version -->
+  <a href="{{ site.baseurl }}{{ post.url }}" style="font-weight: 600; font-size: 1.05em;">{{ post.title }}</a>
+
+  <!-- Line 2: Authors with your name in bold -->
+  {% if post.authors %}
+    {% assign authors = post.authors | replace: "William Raftery", "<strong>William Raftery</strong>" | replace: "W. Raftery", "<strong>W. Raftery</strong>" %}
+    <br><span style="color: #444; font-size: 0.95em;">{{ authors }}</span>
+  {% endif %}
+
+  <!-- Line 3: Venue / Conference / Journal -->
+  {% if post.venue %}
+    <br><i style="color: #666; font-size: 0.95em;">{{ post.venue }}</i>
+  {% endif %}
+
+  <!-- Line 4: Action Links with Icons and smart conditional separators -->
+  {% if post.paperurl or post.codeurl or post.slidesurl or post.bibtexurl or post.websiteurl %}
+    <div style="font-size: 0.85em; margin-top: 0.35em;">
+      {% assign has_link = false %}
+      {% if post.paperurl %}
+        <a href="{{ post.paperurl }}" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
+        {% assign has_link = true %}
+      {% endif %}
+
+      {% if post.codeurl %}
+        {% if has_link %} &nbsp;|&nbsp; {% endif %}
+        <a href="{{ post.codeurl }}" target="_blank"><i class="fab fa-github"></i> Code</a>
+        {% assign has_link = true %}
+      {% endif %}
+
+      {% if post.slidesurl %}
+        {% if has_link %} &nbsp;|&nbsp; {% endif %}
+        <a href="{{ post.slidesurl }}" target="_blank"><i class="fas fa-file-powerpoint"></i> Slides</a>
+        {% assign has_link = true %}
+      {% endif %}
+
+      {% if post.bibtexurl %}
+        {% if has_link %} &nbsp;|&nbsp; {% endif %}
+        <a href="{{ post.bibtexurl }}" target="_blank"><i class="fas fa-quote-right"></i> BibTeX</a>
+        {% assign has_link = true %}
+      {% endif %}
+
+      {% if post.websiteurl %}
+        {% if has_link %} &nbsp;|&nbsp; {% endif %}
+        <a href="{{ post.websiteurl }}" target="_blank"><i class="fas fa-external-link-alt"></i> Website</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</li>

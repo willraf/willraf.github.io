@@ -27,53 +27,73 @@ layout: default
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+          
+          <!-- Authors Line -->
+          {% if page.authors %}
+            {% assign authors = page.authors | replace: "William Raftery", "<strong>William Raftery</strong>" | replace: "W. Raftery", "<strong>W. Raftery</strong>" %}
+            <p style="font-size: 1.05em; color: #444; margin-top: 0.25em; margin-bottom: 0.5em;">{{ authors }}</p>
+          {% endif %}
+
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        
-        {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}    
+          
+          {% if page.collection == 'teaching' %}
+            <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          {% elsif page.venue and page.date %}
+            <p style="color: #666; font-style: italic; margin-bottom: 0.75em;">Published in {{ page.venue }}, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          {% elsif page.date %}
+            <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+          {% endif %}    
+
+          <!-- Quick Action Links Bar -->
+          {% if page.paperurl or page.codeurl or page.slidesurl or page.bibtexurl or page.websiteurl %}
+            <div style="font-size: 0.95em; margin-top: 0.75em; margin-bottom: 1.5em; padding-bottom: 0.75em; border-bottom: 1px solid #eaeaea;">
+              {% assign has_link = false %}
+              {% if page.paperurl %}
+                <a href="{{ page.paperurl }}" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
+                {% assign has_link = true %}
+              {% endif %}
+
+              {% if page.codeurl %}
+                {% if has_link %} &nbsp;|&nbsp; {% endif %}
+                <a href="{{ page.codeurl }}" target="_blank"><i class="fab fa-github"></i> Code</a>
+                {% assign has_link = true %}
+              {% endif %}
+
+              {% if page.slidesurl %}
+                {% if has_link %} &nbsp;|&nbsp; {% endif %}
+                <a href="{{ page.slidesurl }}" target="_blank"><i class="fas fa-file-powerpoint"></i> Slides</a>
+                {% assign has_link = true %}
+              {% endif %}
+
+              {% if page.bibtexurl %}
+                {% if has_link %} &nbsp;|&nbsp; {% endif %}
+                <a href="{{ page.bibtexurl }}" target="_blank"><i class="fas fa-quote-right"></i> BibTeX</a>
+                {% assign has_link = true %}
+              {% endif %}
+
+              {% if page.websiteurl %}
+                {% if has_link %} &nbsp;|&nbsp; {% endif %}
+                <a href="{{ page.websiteurl }}" target="_blank"><i class="fas fa-external-link-alt"></i> Website</a>
+              {% endif %}
+            </div>
+          {% endif %}
         </header>
       {% endunless %}
 
       <section class="page__content" itemprop="text">
         {{ content }}
 
-        {% if page.citation and page.paperurl and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.paperurl and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.citation and page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.paperurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a></p>
-        {% elsif page.citation and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}</p>
-        {% elsif page.slidesurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+        <!-- Dedicated Citation Footer Box -->
+        {% if page.citation %}
+          <div style="margin-top: 3em; padding: 1.25em; background-color: #f8f9fa; border-left: 4px solid #2a7ae2; border-radius: 4px;">
+            <h4 style="margin-top: 0; margin-bottom: 0.5em; font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.05em; color: #333;">Citation</h4>
+            <p style="margin-bottom: 0; font-size: 0.9em; color: #555; line-height: 1.4;">{{ page.citation }}</p>
+          </div>
         {% endif %}
 
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        {% if page.link %}<div style="margin-top: 1.5em;"><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
       <footer class="page__meta">
