@@ -13,9 +13,13 @@
     <br><i style="color: #666; font-size: 0.95em;">{{ post.venue }}</i>
   {% endif %}
 
+  <!-- Optional note (e.g. earlier workshop version) -->
+  {% if post.note %}
+    <br><span style="color: #666; font-size: 0.9em;">{{ post.note | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+  {% endif %}
+
   <!-- Line 4: Action Links with Icons and smart conditional separators -->
-  {% if post.paperurl or post.codeurl or post.slidesurl or post.bibtexurl or post.websiteurl %}
-    <div style="font-size: 0.85em; margin-top: 0.35em;">
+  {% if post.paperurl or post.codeurl or post.slidesurl or post.posterurl or post.bibtexurl or post.websiteurl %}    <div style="font-size: 0.85em; margin-top: 0.35em;">
       {% assign has_link = false %}
       {% if post.paperurl %}
         <a href="{{ post.paperurl }}" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
@@ -31,6 +35,12 @@
       {% if post.slidesurl %}
         {% if has_link %} &nbsp;|&nbsp; {% endif %}
         <a href="{{ post.slidesurl }}" target="_blank"><i class="fas fa-file-powerpoint"></i> Slides</a>
+        {% assign has_link = true %}
+      {% endif %}
+
+      {% if post.posterurl %}
+        {% if has_link %} &nbsp;|&nbsp; {% endif %}
+        <a href="{{ post.posterurl }}" target="_blank"><i class="fas fa-image"></i> Poster</a>
         {% assign has_link = true %}
       {% endif %}
 
